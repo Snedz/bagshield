@@ -61,4 +61,6 @@ async function sign() {
 ['amount', 'pct', 'days', 'lev'].forEach(id => $(id).addEventListener('input', render));
 $('asset').addEventListener('change', load);
 $('sign').addEventListener('click', sign);
+const qs = new URLSearchParams(location.search);
+['asset', 'amount', 'pct', 'days', 'lev'].forEach(k => { if (qs.has(k)) $(k).value = qs.get(k); });
 load(); setInterval(load, 15000);
