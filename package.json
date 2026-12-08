@@ -1,0 +1,3 @@
+{ "name": "bagshield", "version": "0.1.0", "type": "module", "private": true,
+  "scripts": { "plan": "node scripts/plan.mjs", "serve": "npx serve ." },
+  "dependencies": { "@solana/web3.js": "^1.98.0" } }

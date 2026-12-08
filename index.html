@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BagShield — insure your SOL bag with Jupiter Perps</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>🛡️ BagShield</h1><p class="tag">Price a downside hedge for your Solana bag in plain dollars, like an insurance quote. Live from Jupiter Perps. Plan receipt on Solana devnet.</p></header>
+<main>
+<section class="card" id="inputs">
+  <h2>1. Your bag</h2>
+  <div class="grid">
+    <label>Asset<select id="asset"><option value="SOL">SOL</option><option value="ETH">ETH</option><option value="BTC">BTC</option></select></label>
+    <label>Amount you hold<input id="amount" type="number" value="25" min="0" step="any"></label>
+    <label>Protect (% of bag)<input id="pct" type="range" min="10" max="100" step="5" value="50"><span id="pctv">50%</span></label>
+    <label>For how many days<input id="days" type="number" value="7" min="1" max="90"></label>
+    <label>Collateral leverage<select id="lev"><option>2</option><option selected>3</option><option>5</option><option>10</option></select></label>
+  </div>
+</section>
+<section class="card" id="quote">
+  <h2>2. Your hedge quote <span class="live" id="live">loading live data…</span></h2>
+  <div class="big"><div><small>Protected value</small><b id="q_prot">–</b></div><div><small>Total premium (fees + borrow)</small><b id="q_prem">–</b></div><div><small>Premium per month</small><b id="q_pm">–</b></div></div>
+  <table class="kv">
+    <tr><td>Position to open</td><td id="q_pos">–</td></tr>
+    <tr><td>USDC collateral needed</td><td id="q_coll">–</td></tr>
+    <tr><td>Open + close fee</td><td id="q_fee">–</td></tr>
+    <tr><td>Est. price-impact fee</td><td id="q_pif">–</td></tr>
+    <tr><td>Borrow cost for the period</td><td id="q_bor">–</td></tr>
+    <tr><td>Est. liquidation price of the hedge</td><td id="q_liq">–</td></tr>
+    <tr><td>Short-side pool utilization / available</td><td id="q_util">–</td></tr>
+  </table>
+  <h3>What happens to your bag</h3>
+  <table class="sc" id="scen"><thead><tr><th>Price move</th><th>Price</th><th>Unhedged bag</th><th>BagShield bag</th><th>Saved</th></tr></thead><tbody></tbody></table>
+  <p class="note">Estimates: borrow is the live hourly rate held flat; price-impact fee is scaled linearly from the pool's max; liquidation assumes ~0.2% maintenance margin. Always confirm in the Jupiter Perps UI before trading.</p>
+</section>
+<section class="card" id="receipt">
+  <h2>3. Save the plan on Solana (devnet)</h2>
+  <p>Signs a memo transaction on <b>devnet</b> containing the plan and a SHA-256 of the live data snapshot, so the quote you acted on is timestamped and verifiable. No funds move.</p>
+  <pre id="memo"></pre>
+  <button id="sign">Connect wallet &amp; sign on devnet</button>
+  <p id="txout"></p>
+</section>
+<section class="card"><h2>Live data</h2><pre id="raw"></pre></section>
+</main>
+<footer>Devnet receipts only. Not financial advice. Data: perps-api.jup.ag (Jupiter Perpetuals, Solana mainnet), read-only.</footer>
+<script type="module" src="app.js"></script>
+</body></html>
